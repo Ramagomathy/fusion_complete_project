@@ -1,0 +1,77 @@
+.product-management {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .add-product-section,
+  .complete-list,
+  .appointment-section {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .flex-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .add-img-upload {
+    align-items: center;
+  }
+  
+  .add-img-upload img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    cursor: pointer;
+  }
+  
+  .list-table-format {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .title {
+    font-weight: bold;
+  }
+  
+  .appointment-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .appointment-item img {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .appointment-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  button {
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background-color: #0056b3;
+  }
+  
+  .add-btn {
+    align-self: flex-start;
+  }
+  

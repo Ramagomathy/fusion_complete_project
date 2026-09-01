@@ -1,0 +1,21 @@
+.admin-dashboard {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .navbar {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 20px;
+    background-color: #f8f9fa;
+  }
+  
+  .navbar-icon {
+    font-size: 1.5em;
+    margin-left: 20px;
+    cursor: pointer;
+  }
+  

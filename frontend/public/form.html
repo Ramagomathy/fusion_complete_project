@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fusion Green Form</title>
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+        integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.min.css">
+    <style>
+        .custom-input {
+            box-shadow: 0 0 4px rgba(41, 150, 41, 0.967);
+        }
+
+        .custom-input:focus {
+            box-shadow: 0 0 10px rgba(41, 150, 41, 0.967);
+            border-color: rgba(41, 150, 41, 0.967);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: auto;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(34, 176, 70, 0.996);
+        }
+
+        .form-check-inline {
+            justify-content: center;
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+        }
+
+        .bg-form-container {
+            background: url('bg_ayurvedic.jpeg') no-repeat center center;
+            background-size: cover;
+            height: auto;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .custom-checkbox .custom-control-input:checked~.custom-control-label::before {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+
+        .custom-control-label-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 50px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin: 5px;
+            transition: background-color 0.3s, border-color 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .custom-control-label-box input[type="checkbox"] {
+            display: none;
+        }
+
+        .custom-control-label-box input[type="checkbox"]:checked+label {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+
+        .custom-control-label-box label {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0;
+        }
+
+        .accordion-button {
+            background-color: #d4edda;
+            color: #28a745;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: #d4edda;
+            color: #28a745;
+        }
+
+        .accordion-button:hover {
+            background-color: #28a745;
+            color: #f7faf8;
+        }
+
+        .accordion-body {
+            border: 1px solid #28a745;
+            border-top: none;
+        }
+    </style>
+</head>
+
+<body class="bg-form-container">
+    <div class="container">
+        <div class="form-container">
+            <div class="text-center">
+                <img src="logo.png" width="350px" alt="Form Header" class="img-fluid ">
+            </div>
+
+            <h5 class=" my-4 text-success text-center">Product Appointment</h5>
+            <form id="appointmentForm" class="needs-validation" novalidate method="POST">
+                <!-- Select Title and Full Name Input -->
+                <div class="mt-2 row">
+                    <div class="col-3 col-md-3 col-sm-3">
+                        <select class="form-select custom-input" id="title" name="title" required>
+                            <option selected>Mr.</option>
+                            <option>Mrs.</option>
+                            <option>Miss.</option>
+                        </select>
+                    </div>
+                    <div class="col-9 col-md-9 col-sm-9">
+                        <input type="text" class="form-control custom-input" name="name" id="name" placeholder="Name"
+                            required pattern="[A-Za-z\s]+">
+                    </div>
+                </div>
+
+                <!-- Radio Buttons -->
+                <div class="my-4 text-center form-check-inline">
+                    <div class="form-check ">
+                        <input class="form-check-input custom-input" type="radio" name="occupation" id="company"
+                            value="Company">
+                        <label class="form-check-label me-2" for="company">Company</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input custom-input" type="radio" name="occupation" id="hospital"
+                            value="Hospital">
+                        <label class="form-check-label me-2" for="hospital">Hospital</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input custom-input" type="radio" name="occupation" id="laboratory"
+                            value="Laboratory">
+                        <label class="form-check-label me-2" for="laboratory">Laboratory</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input custom-input" type="radio" name="occupation" id="others"
+                            value="others">
+                        <label class="form-check-label me-2" for="others">Others</label>
+                    </div>
+                </div>
+
+                <!-- Occupation Input (readonly) -->
+                <div class="col-12 mb-4">
+                    <input type="text" class="form-control custom-input" id="occupationField" placeholder="Occupation"
+                        readonly>
+                </div>
+
+                <!-- Mobile Number Input -->
+                <div class="col-12 mb-4">
+                    <input type="text" class="form-control custom-input" id="mobile" name="mobile" placeholder="Mobile"
+                        required pattern="[0-9]{10}">
+                </div>
+
+                <!-- Email Input -->
+                <div class="col-12 mb-4">
+                    <input type="email" class="form-control custom-input" id="email" name="email" placeholder="Email"
+                        required>
+                </div>
+
+                <!-- Product Interest Select -->
+                <div class="col-12 mb-4">
+                    <select class="form-select custom-input" id="productInterest" name="productInterest" required>
+                        <option selected disabled>--- Product Interest ---</option>
+                    </select>
+                </div>
+
+                <h5 class="mb-3 text-success">Department</h5>
+                <div class="accordion" id="departmentAccordion">
+                    <!-- Dynamically filled departments and products -->
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5 class="text-success">Expected Date and Time For An Appointment</h4>
+                            <div class="form-group">
+                                <label for="appointmentDate"></label>
+                                <div class="input-group date" id="datepicker">
+                                    <input type="text" class="form-control custom-input" id="appointmentDate"
+                                        name="appointmentDate" placeholder="Date of Appointment" required>
+                                    <span class="input-group-addon input-group-text">
+                                        <i class="fa fa-calendar"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentTime"></label>
+                                <div class="input-group time" id="timepicker">
+                                    <input type="text" class="form-control custom-input " id="appointmentTime"
+                                        name="appointmentTime" placeholder="Appointment Time" required>
+                                    <span class="input-group-addon input-group-text"><i class="fa fa-clock-o"
+                                            aria-hidden="true"></i></span>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4 text-center">
+                    <button class="btn btn-success" type="submit">Make Appointment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="bootstrap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Include Bootstrap JavaScript bundle -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.1.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Include Moment.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+
+    <!-- Include Bootstrap Datepicker -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+
+    <!-- Include Bootstrap DateTimePicker -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
+
+    <!-- Include Popper.js for Bootstrap (if needed) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.1/umd/popper.min.js"
+        integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous">
+    </script>
+
+    <!-- Your custom script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let allProducts = [];
+            let selectedInterest = '';
+
+            // Fetch the data for product interests and departments
+            fetch('http://localhost:4000/api/product/get')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        allProducts = data.departments; // Store all products
+                        populateProductInterest(data.interests);
+                        populateDepartments(data.departments);
+                    } else {
+                        console.error('Error fetching data:', data.message);
+                    }
+                })
+                .catch(error => console.error('Error fetching data:', error));
+
+            function populateProductInterest(productInterests) {
+                const productInterestSelect = document.getElementById('productInterest');
+                productInterests.forEach(interest => {
+                    const option = document.createElement('option');
+                    option.value = interest;
+                    option.textContent = interest;
+                    productInterestSelect.appendChild(option);
+                });
+
+                productInterestSelect.addEventListener('change', function () {
+                    selectedInterest = this.value;
+                    filterAndDisplayProducts();
+                });
+            }
+
+            function populateDepartments(departments) {
+                const departmentAccordion = document.getElementById('departmentAccordion');
+                departmentAccordion.innerHTML = ''; // Clear previous content
+                departments.forEach((departmentItem, index) => {
+                    const departmentDiv = document.createElement('div');
+                    departmentDiv.classList.add('accordion-item');
+                    departmentDiv.innerHTML = `
+                <h2 class="accordion-header" id="heading${index}">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse${index}" aria-expanded="false" aria-controls="collapse${index}">
+                        ${departmentItem.department}
+                    </button>
+                </h2>
+                <div id="collapse${index}" class="accordion-collapse collapse" aria-labelledby="heading${index}" data-bs-parent="#departmentAccordion">
+                    <div class="accordion-body">
+                        <div id="productCheckboxes${index}">
+                            <!-- Product checkboxes will be appended here -->
+                        </div>
+                    </div>
+                </div>
+            `;
+                    departmentAccordion.appendChild(departmentDiv);
+                    populateProductCheckboxes(departmentItem.products, `productCheckboxes${index}`);
+                });
+            }
+
+            function populateProductCheckboxes(products, containerId) {
+                const container = document.getElementById(containerId);
+                container.innerHTML = ''; // Clear previous content
+                products.forEach(product => {
+                    const checkboxDiv = document.createElement('div');
+                    checkboxDiv.classList.add('custom-control', 'custom-checkbox', 'custom-control-label-box');
+                    checkboxDiv.innerHTML = `
+                <input type="checkbox" class="custom-control-input" id="checkbox${product._id}" name="products" value="${product.name}">
+                <label class="custom-control-label" for="checkbox${product._id}">${product.name}</label>
+            `;
+                    container.appendChild(checkboxDiv);
+                });
+            }
+
+            function filterAndDisplayProducts() {
+                const filteredDepartments = allProducts.map(department => ({
+                    ...department,
+                    products: department.products.filter(product => product.description === selectedInterest)
+                }));
+
+                populateDepartments(filteredDepartments);
+            }
+        });
+        (function () {
+            'use strict';
+            // Fetch all the forms we want to apply custom Bootstrap validation styles to
+            var forms = document.querySelectorAll('.needs-validation');
+            // Loop over them and prevent submission
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+        })();
+        // Script to populate the occupation field based on selected radio button
+        document.querySelectorAll('input[name="occupation"]').forEach((radio) => {
+            radio.addEventListener('change', function () {
+                document.getElementById('occupationField').value = this.value;
+            });
+        });
+
+        
+  $(document).ready(function () {
+            // Initialize the date picker
+            $('#appointmentDate').datepicker({
+                format: 'yyyy-mm-dd', // Set the date format
+                todayHighlight: true, // Highlight today's date
+                autoclose: true // Close the datepicker automatically after selecting a date
+            });
+
+            // Initialize the time picker
+            $('#appointmentTime').datetimepicker({
+                format: 'LT', // Set the time format to LT (locale time)
+                stepping: 15 // Set the time step to 15 minutes
+            });
+        });
+
+    // Since you're using jQuery for other tasks, you can use it here as well
+    $('input[type="checkbox"]').change(function () {
+        if ($(this).is(':checked')) {
+            $(this).closest('.custom-control-label-box').addClass('checked');
+        } else {
+            $(this).closest('.custom-control-label-box').removeClass('checked');
+        }
+    });
+        document.getElementById('appointmentForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const formData = new FormData(this);
+            const requestBody = {};
+            formData.forEach((value, key) => {
+                requestBody[key] = value;
+            });
+
+            try {
+                const response = await fetch('http://localhost:4000/api/appointment/add', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert('Appointment created successfully');
+                    // You can redirect the user or show a success message here
+                } else {
+                    alert('Error creating appointment');
+                }
+            } catch (error) {
+                console.error('Error creating appointment:', error);
+                alert('An error occurred. Please try again later.');
+            }
+        });
+
+
+    </script>
+</body>
+
+</html>

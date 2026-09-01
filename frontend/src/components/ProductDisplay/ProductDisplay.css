@@ -1,0 +1,29 @@
+.product-display {
+  margin-top: 30px;
+  margin-bottom: 100px;
+  padding: 0 20px; /* Add padding on both sides */
+}
+
+.product-title {
+  font-size: 24px;
+  color: #8A92AD;
+  margin-left: 120px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-align:left;
+}
+
+.product-subtitle {
+  color: #006635;
+}
+
+.product-display-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  margin-left: 100px;
+  margin-top: 30px;
+  gap: 30px;
+  row-gap: 50px;
+  padding: 0 20px; /* Add padding on both sides */
+}
+

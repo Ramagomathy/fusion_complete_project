@@ -1,0 +1,56 @@
+.banner {
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 100px;
+  }
+  
+  .background-image {
+    width: 100%;
+    height: auto;
+  }
+  
+  .content {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 20px;
+  }
+  
+  .instruments-image {
+    margin-left: 100px;
+    max-width: 40%; /* Adjust as needed */
+  }
+  
+  .text-and-button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 40%; /* Adjust as needed */
+  }
+  
+  .text-and-button h2 {
+    margin: 0 0 20px 0;
+    color: #006400; /* Dark green color */
+    font-size: 24px;
+  }
+  
+  .text-and-button button {
+    padding: 10px 20px;
+    background-color: #006400; /* Dark green color */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  
+  .text-and-button button:hover {
+    background-color: #004d00; /* Slightly darker green on hover */
+  }
+  

@@ -1,0 +1,71 @@
+.carousel-title {
+  font-size: 24px;
+  color: #8A92AD;
+  margin-left: 120px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-align:left;
+}
+
+.carousel-subtitle {
+  color: #006635;
+}
+  
+  .carousel-title-grey {
+    font-size: 24px;
+    color: grey;
+    font-weight: bold;
+  }
+  
+  .carousel-title-green {
+    font-size: 24px;
+    color: #259a30;
+    font-weight: bold;
+    position: relative;
+  }
+  
+  .carousel-title-green::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 2px;
+    background-color: #259a30;
+    margin-top: 4px;
+  }
+  
+  .view-all {
+    font-size: 16px;
+    color: #7d8aa0;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  .view-all:hover {
+    text-decoration: underline;
+  }
+  
+  .clients-preview {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  
+  .clients-preview img {
+    border: 0.5px solid #006635;
+    border-radius: 7px;
+    width: 227px;
+    height: 115px;
+  }
+  
+  .carousel-container {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+  
+  .carousel-track {
+    display: flex;
+    white-space: nowrap;
+  }
+  
